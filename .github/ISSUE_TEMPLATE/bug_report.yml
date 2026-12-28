@@ -1,0 +1,62 @@
+name: 刷机 / 菜单故障报告
+description: 按模板提供批次与现象，方便快速定位（请勿粘贴 TXT 全文）
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **隐私提醒**：`GF10AF.TXT` / `GF10AU.TXT` 含序列号与本机校准数据，请**只写文件名**，不要粘贴全文。
+        动手前请先看 [SAFETY.md](../../docs/SAFETY.md) 与 [FAQ.md](../../docs/FAQ.md)。
+  - type: dropdown
+    id: batch
+    attributes:
+      label: 服务模式导出 TXT 的文件名（批次判断依据）
+      options:
+        - GF10AF.TXT（A 批）
+        - GF10BF.TXT（B 批 —— 本仓库不适用，请去找 B 批包）
+        - 未导出 / 其他文件名
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 机身菜单显示的固件版本（Ver.）
+      placeholder: 例如 Ver.1.2
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 卡在哪一步
+      options:
+        - 准备与批次确认
+        - policy=1 解锁 / Error 0A
+        - 退出服务模式 / 黄色感叹号消不掉
+        - 刷 v013E 时不弹版本升级
+        - 刷完反复开关机 / 定格
+        - 拷入 SD 文件后长按 DISP. 无菜单
+        - 电脑工具 / 换 LUT
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: 卡根目录 GF10.RUN 的内容（如存在）
+      placeholder: ready / starting / skipped / 不存在
+  - type: textarea
+    id: files
+    attributes:
+      label: 关键文件 SHA256 前 8 位
+      placeholder: |
+        GF10AV12.bin: ad6e0a9d
+        GF10LDR.BIN: c60ce427
+        GF10LUTS.BIN: 3291a0dc
+  - type: textarea
+    id: desc
+    attributes:
+      label: 具体现象与已尝试的排查
+      description: 请写清按键顺序、屏幕文字、卡根目录文件列表
+    validations:
+      required: true

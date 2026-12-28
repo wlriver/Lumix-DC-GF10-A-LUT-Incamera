@@ -1,0 +1,5 @@
+# 关闭自动行尾转换，保证 SHA256SUMS.txt 在各平台 checkout 后仍逐文件匹配
+* -text
+*.bin binary
+*.BIN binary
+*.png binary

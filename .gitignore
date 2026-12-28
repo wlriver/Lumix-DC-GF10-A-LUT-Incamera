@@ -1,0 +1,26 @@
+# 个人 EEPROM 备份（含序列号与校准数据，绝不可提交）
+GF10AF.TXT
+GF10AU.TXT
+GF10BF.TXT
+GF10BU.TXT
+GF10.RUN
+GF10.CFG
+ZPITT.CFG
+
+# 私钥与签名材料
+*.pem
+*.key
+*_p256.json
+06-密钥/
+
+# 系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+__pycache__/
+*.pyc
+.vscode/
+.idea/
